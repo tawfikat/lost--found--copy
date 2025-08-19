@@ -1,6 +1,6 @@
 // Complete API service with all endpoints 
 // src/services/apiService.js
-const BASE_URL = 'http://192.168.174.162:5000/api';
+const BASE_URL = 'http://192.168.1.101:5000/api';
 
 class ApiService {
   constructor() {
@@ -148,6 +148,38 @@ class ApiService {
   async getUserStats() {
     return this.request('/users/stats');
   }
+
+async markAsFound(itemId) {
+  try {
+    const currentUser = await this.getCurrentUser();
+    const userId = currentUser?.user?.id;
+
+    if (!userId) {
+      throw new Error('Current user ID not found');
+    }
+
+    // Use relative path only - this.request already handles the base URL
+    const url = `/items/${itemId}/found`;
+    console.log('Making request to:', url);
+
+    const response = await this.request(url, {
+      method: 'PUT',
+      body: JSON.stringify({ userID: userId }),
+      headers: { 'Content-Type': 'application/json' },
+    });
+
+    if (response.status === 'error' || !response.success) {
+      throw new Error(response.message || response.error || 'Failed to mark item as found');
+    }
+
+    return response;
+    
+  } catch (error) {
+    console.error('Error marking item as found:', error);
+    throw error;
+  }
+}
+
 }
 
 export const apiService = new ApiService();

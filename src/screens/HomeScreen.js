@@ -71,7 +71,7 @@ export default function HomeScreen({ navigation }) {
       </View>
 
       <View style={styles.filterContainer}>
-        {['all', 'lost', 'found'].map((filterType) => (
+        {['all', 'lost'].map((filterType) => (
           <TouchableOpacity
             key={filterType}
             style={[

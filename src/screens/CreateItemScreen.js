@@ -102,22 +102,6 @@ export default function CreateItemScreen({ navigation }) {
                 Lost
               </Text>
             </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.typeButton,
-                formData.type === 'found' && styles.typeButtonActive,
-              ]}
-              onPress={() => updateField('type', 'found')}
-            >
-              <Text
-                style={[
-                  styles.typeButtonText,
-                  formData.type === 'found' && styles.typeButtonTextActive,
-                ]}
-              >
-                Found
-              </Text>
-            </TouchableOpacity>
           </View>
         </View>
 
